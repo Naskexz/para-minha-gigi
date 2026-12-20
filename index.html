@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Cantinho Especial 🎀</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --rosa-fundo: #fff0f5;
+            --rosa-claro: #ffe4ec;
+            --rosa-medio: #ffb6c1;
+            --rosa-escuro: #e75480;
+            --dourado-magico: #d4af37;
+            --texto-escuro: #5a3e46;
+            --branco: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--rosa-fundo);
+            background-image: radial-gradient(#ffc0cb 1px, transparent 1px);
+            background-size: 24px 24px;
+            color: var(--texto-escuro);
+            line-height: 1.6;
+        }
+
+        /* Cabeçalho Principal com Foto de Destaque */
+        header {
+            background: linear-gradient(135deg, #ffd1dc 0%, #ffe4e1 100%);
+            text-align: center;
+            padding: 50px 20px 40px;
+            border-bottom: 4px dashed var(--rosa-medio);
+        }
+
+        .decoracao-topo {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            letter-spacing: 8px;
+        }
+
+        .foto-destaque-capa {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid var(--branco);
+            box-shadow: 0 8px 20px rgba(231, 84, 128, 0.3);
+            margin-bottom: 15px;
+        }
+
+        header h1 {
+            font-family: 'Sacramento', cursive;
+            font-size: 3.8rem;
+            color: var(--rosa-escuro);
+            text-shadow: 2px 2px 0px var(--branco);
+            margin-bottom: 10px;
+        }
+
+        header p {
+            max-width: 650px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Container Geral */
+        main {
+            max-width: 920px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 45px;
+        }
+
+        section {
+            background-color: var(--branco);
+            border-radius: 30px;
+            padding: 35px;
+            box-shadow: 0 10px 25px rgba(231, 84, 128, 0.12);
+            border: 3px solid var(--rosa-claro);
+            text-align: center;
+        }
+
+        section h2 {
+            font-family: 'Sacramento', cursive;
+            font-size: 2.8rem;
+            color: var(--rosa-escuro);
+            margin-bottom: 8px;
+        }
+
+        .subtitulo-secao {
+            font-size: 0.95rem;
+            color: #8c626d;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        /* Player de Áudio Personalizado Fofo */
+        .audio-player-box {
+            background: linear-gradient(135deg, #fff5f8 0%, #ffe4ec 100%);
+            border: 2px solid var(--rosa-medio);
+            border-radius: 24px;
+            padding: 25px;
+            max-width: 640px;
+            margin: 0 auto;
+            box-shadow: 0 8px 20px rgba(231, 84, 128, 0.15);
+        }
+
+        .tocando-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 15px;
+        }
+
+        .disco-girando {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(135deg, var(--rosa-escuro), var(--rosa-medio));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: var(--branco);
+            box-shadow: 0 4px 10px rgba(231, 84, 128, 0.3);
+            flex-shrink: 0;
+        }
+
+        .disco-girando.ativo {
+            animation: girarDisco 4s linear infinite;
+        }
+
+        @keyframes girarDisco {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .info-faixa-atual {
+            text-align: left;
+        }
+
+        .info-faixa-atual strong {
+            display: block;
+            font-size: 1.15rem;
+            color: var(--rosa-escuro);
+        }
+
+        .info-faixa-atual span {
+            font-size: 0.9rem;
+            color: #8c626d;
+            font-weight: 600;
+        }
+
+        audio {
+            width: 100%;
+            height: 44px;
+            border-radius: 25px;
+            margin-bottom: 18px;
+            outline: none;
+        }
+
+        .lista-musicas-local {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .item-musica-local {
+            background-color: rgba(255, 255, 255, 0.8);
+            border: 2px solid transparent;
+            border-radius: 16px;
+            padding: 12px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+
+        .item-musica-local:hover, .item-musica-local.ativa {
+            background-color: var(--branco);
+            border-color: var(--rosa-escuro);
+            transform: translateX(4px);
+        }
+
+        .item-musica-local strong {
+            color: var(--rosa-escuro);
+            font-size: 0.98rem;
+        }
+
+        .item-musica-local span {
+            font-size: 0.85rem;
+            color: #8c626d;
+            font-weight: 600;
+        }
+
+        /* 1. Contador */
+        .grid-contador {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+            gap: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .caixa-tempo {
+            background-color: var(--rosa-fundo);
+            border: 2px solid var(--rosa-medio);
+            border-radius: 20px;
+            padding: 15px 10px;
+        }
+
+        .caixa-tempo span {
+            display: block;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--rosa-escuro);
+        }
+
+        /* Galeria Polaroid Fofa */
+        .galeria-polaroid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+            margin-top: 15px;
+        }
+
+        .polaroid {
+            background: var(--branco);
+            padding: 12px 12px 20px;
+            border-radius: 15px;
+            box-shadow: 0 6px 15px rgba(231, 84, 128, 0.18);
+            border: 2px solid var(--rosa-claro);
+            transition: transform 0.3s ease;
+        }
+
+        .polaroid:nth-child(odd) { transform: rotate(-2deg); }
+        .polaroid:nth-child(even) { transform: rotate(2deg); }
+        .polaroid:hover { transform: scale(1.05) rotate(0deg); }
+
+        .moldura-foto {
+            width: 100%;
+            height: 240px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--rosa-fundo);
+        }
+
+        .moldura-foto img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Ajuste de rotação da Foto 6 */
+        .foto-girada {
+            transform: rotate(-90deg) scale(1.35);
+        }
+
+        .polaroid p {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--rosa-escuro);
+            line-height: 1.4;
+        }
+
+        /* Onde Tudo Começou */
+        .grid-crianca {
+            display: flex;
+            justify-content: center;
+        }
+
+        .card-crianca {
+            background-color: var(--rosa-fundo);
+            border: 3px dashed var(--rosa-medio);
+            border-radius: 25px;
+            padding: 15px;
+            max-width: 320px;
+            width: 100%;
+        }
+
+        .card-crianca img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 18px;
+        }
+
+        /* 2. Envelopes Interativos */
+        .grid-envelopes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .envelope-card {
+            background: linear-gradient(180deg, #fff5f8 0%, #ffe4ec 100%);
+            border: 2px dashed var(--rosa-escuro);
+            border-radius: 18px;
+            padding: 25px 15px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .envelope-card:hover {
+            transform: scale(1.04);
+            box-shadow: 0 8px 18px rgba(231, 84, 128, 0.2);
+        }
+
+        .envelope-icone { font-size: 2.5rem; margin-bottom: 10px; }
+
+        /* Modal da Carta Aberta */
+        .modal-fundo {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(90, 62, 70, 0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-carta {
+            background: #fffafa;
+            border: 3px solid var(--rosa-medio);
+            border-radius: 25px;
+            padding: 35px 25px;
+            max-width: 520px;
+            width: 100%;
+            max-height: 85vh;
+            overflow-y: auto;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(231, 84, 128, 0.3);
+            animation: aparecerCarta 0.3s ease;
+        }
+
+        @keyframes aparecerCarta {
+            from { transform: scale(0.85); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-carta h3 {
+            font-family: 'Sacramento', cursive;
+            font-size: 2.4rem;
+            color: var(--rosa-escuro);
+            margin-bottom: 15px;
+        }
+
+        .modal-carta p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--texto-escuro);
+            margin-bottom: 20px;
+            white-space: pre-line;
+        }
+
+        /* 3. Linha do Tempo (Nossos momentos — Layout Scrapbook Fofo) */
+        .timeline-placeholder {
+            position: relative;
+            margin: 15px auto 0;
+            max-width: 560px;
+            padding-left: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+        }
+
+        .timeline-placeholder::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 10px;
+            bottom: 10px;
+            width: 4px;
+            background: linear-gradient(180deg, var(--rosa-medio), var(--rosa-escuro), var(--rosa-medio));
+            border-radius: 4px;
+        }
+
+        .evento-item {
+            background: linear-gradient(180deg, #ffffff 0%, #fff6f9 100%);
+            padding: 22px 18px 20px;
+            border-radius: 24px;
+            border: 2px solid var(--rosa-medio);
+            box-shadow: 0 8px 20px rgba(231, 84, 128, 0.14);
+            position: relative;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .evento-item:hover {
+            transform: translateY(-4px);
+        }
+
+        .fita-adesiva {
+            display: inline-block;
+            background-color: var(--rosa-claro);
+            color: var(--rosa-escuro);
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 4px 16px;
+            border-radius: 20px;
+            border: 1px dashed var(--rosa-escuro);
+            margin-bottom: 14px;
+        }
+
+        .evento-item::before {
+            content: '🌷';
+            position: absolute;
+            left: -36px;
+            top: 22px;
+            font-size: 1.3rem;
+            background-color: var(--branco);
+            border-radius: 50%;
+            padding: 2px;
+        }
+
+        .foto-timeline {
+            width: 100%;
+            height: auto;
+            max-height: 430px;
+            object-fit: contain;
+            background-color: var(--rosa-fundo);
+            border-radius: 16px;
+            border: 3px solid var(--rosa-claro);
+            display: block;
+            margin: 0 auto 14px;
+        }
+
+        /* Duas fotos lado a lado (Momento 4) */
+        .fotos-duplas {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .fotos-duplas img {
+            width: 100%;
+            height: auto;
+            border-radius: 14px;
+            border: 3px solid var(--rosa-claro);
+            background-color: var(--rosa-fundo);
+            object-fit: contain;
+        }
+
+        .legenda-momento {
+            background-color: var(--rosa-fundo);
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-weight: 700;
+            color: var(--rosa-escuro);
+            font-size: 1rem;
+            line-height: 1.5;
+            border: 1px solid var(--rosa-claro);
+        }
+
+        .botao-fofo {
+            background-color: var(--rosa-escuro);
+            color: var(--branco);
+            border: none;
+            padding: 12px 28px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 15px;
+            box-shadow: 0 4px 10px rgba(231, 84, 128, 0.3);
+            transition: transform 0.2s ease;
+        }
+
+        .botao-fofo:hover {
+            transform: scale(1.05);
+        }
+
+        footer {
+            text-align: center;
+            padding: 35px 20px;
+            color: var(--rosa-escuro);
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="decoracao-topo">🎀 🌷 🌹 ✨ 🐰</div>
+        <img src="1000163043.jpg" alt="Foto de Capa" class="foto-destaque-capa">
+        <h1>Para o Amor da Minha Vida</h1>
+        <p>Como voce fez o caderno para mim, queria colocar nesse site algumas de nossas memorias e me abrir um pouco mais com voce meu amor, eu te amo.</p>
+    </header>
+
+    <main>
+        <!-- PLAYER DE MÚSICAS LOCAL NO TOPO -->
+        <section id="musica">
+            <h2>Nossa Trilha Sonora 🎵</h2>
+            <p class="subtitulo-secao">Dê o play para ouvir nossas músicas inteirinhas enquanto lê</p>
+            <div class="audio-player-box">
+                <div class="tocando-header">
+                    <div id="disco" class="disco-girando">💿</div>
+                    <div class="info-faixa-atual">
+                        <strong id="musica-titulo">Ainda Bem</strong>
+                        <span id="musica-artista">Marisa Monte</span>
+                    </div>
+                </div>
+
+                <audio id="player-audio" controls>
+                    <source src="videoplayback.mp4" type="audio/mp4">
+                    Seu navegador não suporta o player de áudio.
+                </audio>
+
+                <div class="lista-musicas-local">
+                    <div class="item-musica-local ativa" onclick="tocarFaixa(0, this)">
+                        <div>
+                            <strong>1. Ainda Bem</strong><br>
+                            <span>Marisa Monte</span>
+                        </div>
+                        <span>▶ Tocar</span>
+                    </div>
+                    <div class="item-musica-local" onclick="tocarFaixa(1, this)">
+                        <div>
+                            <strong>2. De Todos os Loucos do Mundo</strong><br>
+                            <span>Clarice Falcão</span>
+                        </div>
+                        <span>▶ Tocar</span>
+                    </div>
+                    <div class="item-musica-local" onclick="tocarFaixa(2, this)">
+                        <div>
+                            <strong>3. Aliança</strong><br>
+                            <span>Tribalistas</span>
+                        </div>
+                        <span>▶ Tocar</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 1: CONTADOR -->
+        <section id="contador">
+            <h2>Desde o primeiro "eu te amo" ❤</h2>
+            <p class="subtitulo-secao">04/09/2026 às 21h11 — e contando cada segundo ao seu lado</p>
+            <div class="grid-contador">
+                <div class="caixa-tempo"><span id="dias">0</span>Dias</div>
+                <div class="caixa-tempo"><span id="horas">00</span>Horas</div>
+                <div class="caixa-tempo"><span id="minutos">00</span>Minutos</div>
+                <div class="caixa-tempo"><span id="segundos">00</span>Segundos</div>
+            </div>
+        </section>
+
+        <!-- GALERIA POLAROID -->
+        <section id="galeria">
+            <h2>A Garota Mais Linda do Mundo 🌹</h2>
+            <p class="subtitulo-secao">algumas das suas fotinhas que eu simplesmente amo</p>
+            <div class="galeria-polaroid">
+                <div class="polaroid">
+                    <div class="moldura-foto">
+                        <img src="1000201382.jpg" alt="Foto 1">
+                    </div>
+                    <p>achei mt lindinho o seu estilo</p>
+                </div>
+                <div class="polaroid">
+                    <div class="moldura-foto">
+                        <img src="1000204146.jpg" alt="Foto 2">
+                    </div>
+                    <p>amo essa sua foto pequena toda fofinhas</p>
+                </div>
+                <div class="polaroid">
+                    <div class="moldura-foto">
+                        <img src="1000204147.jpg" alt="Foto 3">
+                    </div>
+                    <p>seu sorrisinho e seu cabelo cacheado nao tenho nem o que falar</p>
+                </div>
+                <div class="polaroid">
+                    <div class="moldura-foto">
+                        <img src="1000217270.jpg" alt="Foto 4">
+                    </div>
+                    <p>esse seu olhar me deixa encantado</p>
+                </div>
+                <div class="polaroid">
+                    <div class="moldura-foto">
+                        <img src="1000219678.jpg" alt="Foto 5">
+                    </div>
+                    <p>é uma das minhas fotos favoritas, ficou ainda mais linda nela</p>
+                </div>
+                <div class="polaroid">
+                    <div class="moldura-foto">
+                        <img src="1000220747.jpg" alt="Foto 6" class="foto-girada">
+                    </div>
+                    <p>ja coloquei de wallpaper tmb pra mim vc ficou incrivelmente gata nessa</p>
+                </div>
+                <div class="polaroid">
+                    <div class="moldura-foto">
+                        <img src="1000223405.jpg" alt="Foto 7">
+                    </div>
+                    <p>simplesmente o amor da minha vida com o buque que eu a dei, a primeira e única. &lt;333</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ONDE TUDO COMEÇOU -->
+        <section id="mini-voce">
+            <h2>Onde Tudo Começou</h2>
+            <p class="subtitulo-secao">Talvez nem de perto o melhor jeito de mandar a primeira mensagem, mas o que mais tem a minha cara kkkkkk</p>
+            <div class="grid-crianca">
+                <div class="card-crianca">
+                    <img src="Screenshot_20261219-180049.jpg" alt="Primeira mensagem">
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 2: ENVELOPES LARA JEAN -->
+        <section id="envelopes">
+            <h2>Cartinhas para Você</h2>
+            <p class="subtitulo-secao">espero que essas pequenas cartinhas cumpram o seu propósito &lt;3</p>
+            <div class="grid-envelopes">
+                <div class="envelope-card" onclick="abrirCarta(0)">
+                    <div class="envelope-icone">✉️</div>
+                    <h3>Abra quando sentir saudade</h3>
+                </div>
+                <div class="envelope-card" onclick="abrirCarta(1)">
+                    <div class="envelope-icone">🌹</div>
+                    <h3>Abra quando tiver um dia difícil</h3>
+                </div>
+                <div class="envelope-card" onclick="abrirCarta(2)">
+                    <div class="envelope-icone">🎀</div>
+                    <h3>Abra quando quiser sorrir</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO 3: LINHA DO TEMPO -->
+        <section id="timeline">
+            <h2>Nossos momentos 🌷</h2>
+            <p class="subtitulo-secao">algumas memórias que eu considero marcante com você</p>
+            <div class="timeline-placeholder">
+                <div class="evento-item">
+                    <div class="fita-adesiva">🎀 Memória #1</div>
+                    <img src="bar.jpg" alt="Momento 1" class="foto-timeline">
+                    <p class="legenda-momento">a gente se embebedando no roblox numa boate +18</p>
+                </div>
+                <div class="evento-item">
+                    <div class="fita-adesiva">🐰 Memória #2</div>
+                    <img src="mari.jpg" alt="Momento 2" class="foto-timeline">
+                    <p class="legenda-momento">voce me mostrando a sua linda mari</p>
+                </div>
+                <div class="evento-item">
+                    <div class="fita-adesiva">🌹 Memória #3</div>
+                    <img src="aperol.jpg" alt="Momento 3" class="foto-timeline">
+                    <p class="legenda-momento">voce me fazendo ficar com agua na boca com o aperol</p>
+                </div>
+                <div class="evento-item">
+                    <div class="fita-adesiva">💌 Memória #4</div>
+                    <div class="fotos-duplas">
+                        <img src="contatogio.jpg" alt="Contato Gio">
+                        <img src="contatogab.jpg" alt="Contato Gab">
+                    </div>
+                    <p class="legenda-momento">a gente salvando nossos contatos de maneira fofa</p>
+                </div>
+                <div class="evento-item">
+                    <div class="fita-adesiva">🎁 Memória #5</div>
+                    <img src="aniversario.jpg" alt="Momento 5" class="foto-timeline">
+                    <p class="legenda-momento">voce me fazendo uma supresa tão lindinha no meu aniversário, você não tem noção do quanto me deixou feliz</p>
+                </div>
+                <div class="evento-item">
+                    <div class="fita-adesiva">🎀 Memória #6</div>
+                    <img src="vascoflamengo.jpg" alt="Momento 6" class="foto-timeline">
+                    <p class="legenda-momento">achei muito fofo sempre vou guardar essa foto com muito amor</p>
+                </div>
+                <div class="evento-item">
+                    <div class="fita-adesiva">✨ Memória #7</div>
+                    <img src="wall.jpg" alt="Momento 7" class="foto-timeline">
+                    <p class="legenda-momento">eu colocando pela primeira vez voce de wallpaper pra toda hora eu ficar olhando pra minha bebe</p>
+                </div>
+                <div class="evento-item">
+                    <div class="fita-adesiva">🌷 Memória #8</div>
+                    <img src="diadoido.jpg" alt="Momento 8" class="foto-timeline">
+                    <p class="legenda-momento">o dia que vc se perdeu e a gente ficou igual doido tentando achar o melhor caminho pra vc voltar kkkkkkkkk, esse é um dos dias que eu mais considero especial da gente</p>
+                </div>
+                <div class="evento-item">
+                    <div class="fita-adesiva">🎧 Memória #9</div>
+                    <img src="hearo.jpg" alt="Momento 9" class="foto-timeline">
+                    <p class="legenda-momento">nossos momentinhos no hearo</p>
+                </div>
+                <div class="evento-item">
+                    <div class="fita-adesiva">📸 Memória #10</div>
+                    <img src="printzinho.jpg" alt="Momento 10" class="foto-timeline">
+                    <p class="legenda-momento">eu sempre printando, anotando até o que pode ser considerado como pequenas coisas mas com você sempre tem um toque especial</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL DAS CARTAS -->
+    <div id="modal-fundo" class="modal-fundo" onclick="fecharCarta(event)">
+        <div class="modal-carta">
+            <h3 id="titulo-carta">Título da Carta</h3>
+            <p id="texto-carta">Texto da carta aqui...</p>
+            <button class="botao-fofo" onclick="fecharCartaDireto()">Fechar Cartinha 💌</button>
+        </div>
+    </div>
+
+    <footer>
+        unico e exclusivamente para a minha gigi💕
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        // 0. PLAYER DE ÁUDIO LOCAL
+        const playlistLocal = [
+            { titulo: "Ainda Bem", artista: "Marisa Monte", arquivo: "videoplayback.mp4" },
+            { titulo: "De Todos os Loucos do Mundo", artista: "Clarice Falcão", arquivo: "videoplayback (1).mp4" },
+            { titulo: "Aliança", artista: "Tribalistas", arquivo: "videoplayback (2).mp4" }
+        ];
+
+        const player = document.getElementById('player-audio');
+        const disco = document.getElementById('disco');
+
+        player.addEventListener('play', () => disco.classList.add('ativo'));
+        player.addEventListener('pause', () => disco.classList.remove('ativo'));
+
+        function tocarFaixa(indice, elemento) {
+            document.getElementById('musica-titulo').innerText = playlistLocal[indice].titulo;
+            document.getElementById('musica-artista').innerText = playlistLocal[indice].artista;
+            player.src = playlistLocal[indice].arquivo;
+            player.play();
+
+            document.querySelectorAll('.item-musica-local').forEach(item => item.classList.remove('ativa'));
+            elemento.classList.add('ativa');
+        }
+
+        // 1. CONTADOR AO VIVO
+        const dataInicio = new Date('2026-09-04T21:11:00');
+
+        function atualizarContador() {
+            const agora = new Date();
+            const diferenca = agora - dataInicio;
+
+            if (diferenca >= 0) {
+                const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+                const horas = Math.floor((diferenca / (1000 * 60 * 60)) % 24);
+                const minutos = Math.floor((diferenca / 1000 / 60) % 60);
+                const segundos = Math.floor((diferenca / 1000) % 60);
+
+                document.getElementById('dias').innerText = dias;
+                document.getElementById('horas').innerText = String(horas).padStart(2, '0');
+                document.getElementById('minutos').innerText = String(minutos).padStart(2, '0');
+                document.getElementById('segundos').innerText = String(segundos).padStart(2, '0');
+            }
+        }
+
+        atualizarContador();
+        setInterval(atualizarContador, 1000);
+
+        // 2. CARTAS INTERATIVAS (ENVELOPES)
+        const cartas = [
+            {
+                titulo: "Quando sentir saudade 💌",
+                texto: "Minha princesa, saiba que seja o momento que for que você abriu isso, eu também estou morrendo de saudades, até porque você sempre esta na minha mente, nos meus sonhos, em tudo que eu puder imaginar de bom, eu te amo muito e saiba que a distância nunca atrapalhará o que a gente sente um pelo outro e o quanto estamos dispostos a fazer dar certo, até porque, a distância não significa nada quando a geovanna é meu tudo."
+            },
+            {
+                titulo: "Quando tiver um dia difícil 🌹",
+                texto: "Oi amor, fico muito feliz de você ter lembrado e feito questão de vir até aqui ler, primeiramente eu queria falar o que eu sempre falo, o orgulho que eu tenho de você, da mulher incrivel que a minha geovanna é, e queria te lembrar que você não precisa se cobrar tanto, olha só ate onde você chegou independente das adversidades, diante de todo problema de amizade, relacionamento, familiar e seus pensamentos próprios, você continua sendo a melhor amiga da maduda, a amiga incrível que estava disposta a ir até pra campinas ajudar a jejeh a ver o rocha kkkkk, e você continua sendo a minha namorada perfeita que sempre acreditou em mim, sempre me apoiou, me mostrou uma visão do mundo diferente e que me ama de um jeito que nunca imaginei ser merecedor de tanto. Eu te amo."
+            },
+            {
+                titulo: "Quando quiser sorrir 🎀",
+                texto: "sempre vou guardar com muito carinho todos os momentos especiais que tivemos juntos, todas as risadas, todos os desabafos e todos os momentos que nos declaramos um pro outro, eu não tenho medo de te perder, porque sei que o que nós temos, o que construimos e o que vamos continuar construindo juntos é mais forte que qualquer obstáculo, você é a garota mais linda, mais encantadora, mais esperta que eu já conheci, confesso que já até derramei algumas lagrimas enquanto fazia esse site, eu quero que todo dia você lembre que tem alguém que te ama mais que tudo, que esta com você pro que der e vier, que vai te acolher nos momentos tristes, festejar os momentos felizes, e descobrir a beleza da vida juntos, esse cara sou eu. O homem que promete sempre fazer o possível para te fazer feliz, que promete cuidar muito bem do seu lindo coração, comprar doces e te mimar sempre que der, comprar suas roupinhas maquiagens e te encher de buque e pelúcias da hello kitty e sylvania family. É você a linda garotinha com quem eu quero estar, a minha gigi. <3"
+            }
+        ];
+
+        function abrirCarta(indice) {
+            document.getElementById('titulo-carta').innerText = cartas[indice].titulo;
+            document.getElementById('texto-carta').innerText = cartas[indice].texto;
+            document.getElementById('modal-fundo').style.display = 'flex';
+        }
+
+        function fecharCartaDireto() {
+            document.getElementById('modal-fundo').style.display = 'none';
+        }
+
+        function fecharCarta(event) {
+            if (event.target.id === 'modal-fundo') {
+                fecharCartaDireto();
+            }
+        }
+    </script>
+
+</body>
+</html>
